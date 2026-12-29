@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block title %}My Orders | Deshio Foods{% endblock %}
+{% block content %}
+<main class="container page"><span class="eyebrow">Your purchases</span><h1 class="page-title" style="margin:8px 0 22px">My Orders</h1>
+<div class="panel"><div class="table-wrap"><table class="data-table"><thead><tr><th>Order</th><th>Date</th><th>Status</th><th>Payment</th><th>Total</th><th>Track</th></tr></thead><tbody>
+{% for order in orders %}<tr><td><strong>#{{ order.id }}</strong></td><td>{{ order.created_at|date:"d M Y" }}</td><td><span class="status">{{ order.get_status_display }}</span></td><td>{{ order.payment_status|title }}</td><td>₹{{ order.total_amount }}</td><td><a class="btn btn-small btn-outline" href="{% url 'order_detail' order.id %}">Track order</a></td></tr>
+{% empty %}<tr><td colspan="6"><div class="empty"><h3>No orders yet</h3><p class="muted">Your Deshio orders will appear here.</p><a class="btn" href="{% url 'product_list' %}">Start shopping</a></div></td></tr>{% endfor %}
+</tbody></table></div></div>
+</main>
+{% endblock %}

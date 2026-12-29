@@ -1,0 +1,27 @@
+DESHIO FOODS - UPDATE / AUDIT NOTES
+
+Changes included in this package:
+- Added the missing admin_register URL and invitation-code protected admin registration view/form.
+- Added admin category management routes and views (add, edit, safe delete).
+- Added admin management and admin notification dashboard routes.
+- Added order status and payment status update endpoints used by the admin order template.
+- Passed admin count, unread notification count, and order/payment status choices to the relevant templates.
+- Removed duplicate notifications URL include.
+- Added category/admin/notification navigation to the private admin sidebar.
+- Reduced repeated low-stock notifications by notifying when stock crosses the low-stock threshold (and when it reaches zero).
+- Added .env.example and ensured .env is ignored.
+
+Validation performed here:
+- All Python files passed Python syntax compilation.
+- All HTML/Django templates parsed successfully with Django 5.2.20.
+- All {% url %} names found in templates match a declared URL name.
+
+Not verified in this environment:
+- Full Django system check / database migrations / real MySQL connection.
+- Razorpay live payment (requires the owner's own keys and a real test payment).
+- Existing database contents and uploaded media behaviour against the user's local MySQL instance.
+
+IMPORTANT:
+- Keep your existing MySQL database. Do not delete it or run flush.
+- Copy .env.example to .env and fill your local DB password, new SECRET_KEY, and private ADMIN_INVITE_CODE.
+- Do not share .env. The uploaded archive contained a real .env file; rotate any credentials that were present in it.

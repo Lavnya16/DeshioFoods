@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% block title %}Create Customer Account | Deshio Foods{% endblock %}
+{% block content %}
+<style>
+.customer-auth{width:min(1050px,94%);margin:40px auto;display:grid;grid-template-columns:.9fr 1.1fr;background:white;border:1px solid #e9e2d4;border-radius:24px;overflow:hidden;box-shadow:0 20px 55px #123b2b14}.customer-auth-art{background:linear-gradient(145deg,#123b2b,#286244);color:white;padding:45px;display:flex;flex-direction:column;justify-content:center}.customer-auth-art h2{font:700 39px 'Playfair Display',serif;margin:14px 0}.customer-auth-art p{line-height:1.8;color:#e2eee4}.customer-auth-form{padding:38px}.customer-auth-form h1{font:700 31px 'Playfair Display',serif;color:#123b2b;margin:8px 0}.customer-auth-form .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.customer-auth-form .field{margin:8px 0}.customer-auth-form .field input{width:100%;padding:12px;border:1px solid #ddd9ce;border-radius:10px}.customer-auth-form button{width:100%;margin-top:12px}
+@media(max-width:700px){.customer-auth{grid-template-columns:1fr;margin:22px auto}.customer-auth-art{padding:25px}.customer-auth-art h2{font-size:29px}.customer-auth-form{padding:24px}.customer-auth-form .form-grid{grid-template-columns:1fr}}
+</style>
+<div class="customer-auth">
+ <div class="customer-auth-art"><span class="eyebrow" style="color:#f2c94c">JOIN THE DESHIO FAMILY</span><h2>Good snacks. Great moments.</h2><p>Create your account to save your details, order your favourites and track deliveries with ease.</p><div style="font-size:42px;margin-top:18px">🥭 🍌</div></div>
+ <div class="customer-auth-form"><span class="eyebrow">CUSTOMER REGISTRATION</span><h1>Create your account</h1><p class="muted">A few details and you're ready to shop.</p>
+ <form method="post">{% csrf_token %}{{ form.non_field_errors }}
+ <div class="form-grid">{% for field in form %}<div class="field"><label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{{ field.errors }}</div>{% endfor %}</div>
+ <button class="btn" type="submit">Create customer account →</button></form>
+ <p class="muted" style="margin-top:18px;font-size:13px">Already registered? <a href="{% url 'login' %}" style="color:var(--forest);font-weight:800">Login</a></p>
+ </div>
+</div>
+{% endblock %}

@@ -1,0 +1,74 @@
+
+{% extends "base.html" %}
+{% block title %}Checkout | Deshio Foods{% endblock %}
+
+{% block content %}
+<main class="container page">
+    <span class="eyebrow">Secure checkout</span>
+    <h1 class="page-title" style="margin:8px 0 24px">Delivery & Payment</h1>
+
+    <div class="form-grid" style="align-items:start">
+
+        <section class="panel">
+            <h2 style="font:700 23px 'Playfair Display';color:var(--forest);margin-top:0">
+                Delivery details
+            </h2>
+
+            <form method="post">
+                {% csrf_token %}
+                {{ form.non_field_errors }}
+
+                {% for field in form %}
+                    <div class="field" style="margin:13px 0">
+                        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                        {{ field }}
+                        {{ field.errors }}
+                    </div>
+                {% endfor %}
+
+                <button class="btn" style="width:100%">
+                    Place my order →
+                </button>
+            </form>
+        </section>
+
+        <section class="panel">
+            <h2 style="font:700 23px 'Playfair Display';color:var(--forest);margin-top:0">
+                Order summary
+            </h2>
+
+            {% for item in items %}
+                <div style="padding:12px 0;border-bottom:1px solid var(--line)">
+
+                    <div style="display:flex;justify-content:space-between;gap:12px">
+                        <strong>{{ item.product.name }}</strong>
+                        <strong>₹{{ item.subtotal }}</strong>
+                    </div>
+
+                    <div class="muted" style="font-size:13px;margin-top:5px">
+                        Pack Size: {% if item.pack_size %}{{ item.pack_size }}{% else %}Standard{% endif %}
+                    </div>
+
+                    <div class="muted" style="font-size:13px">
+                        ₹{{ item.price }} × {{ item.quantity }}
+                    </div>
+
+                </div>
+            {% empty %}
+                <p class="muted">Your cart is empty.</p>
+            {% endfor %}
+
+            <div style="display:flex;justify-content:space-between;margin-top:20px;font-size:20px">
+                <strong>Total</strong>
+                <strong style="color:var(--forest)">₹{{ total }}</strong>
+            </div>
+
+            <p class="muted" style="font-size:12px;margin-top:15px">
+                Your order is confirmed only after successful payment for online orders.
+                COD orders are payable on delivery.
+            </p>
+        </section>
+
+    </div>
+</main>
+{% endblock %}

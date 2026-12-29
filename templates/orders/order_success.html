@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block title %}Order placed | Deshio Foods{% endblock %}
+{% block content %}
+<main class="container auth-wrap"><section class="auth-card" style="text-align:center"><div style="font-size:55px">🎉</div><span class="eyebrow">THANK YOU FOR SHOPPING</span><h1>Your order is confirmed!</h1><p class="muted">Order #{{ order.id }} has been placed successfully. You can track its progress from My Orders.</p><div class="panel" style="margin:20px 0;text-align:left"><p><strong>Order total:</strong> ₹{{ order.total_amount }}</p><p><strong>Payment:</strong> {{ order.get_payment_method_display }} · {{ order.payment_status|title }}</p><p><strong>Delivery to:</strong> {{ order.full_name }}, {{ order.city }}</p></div><a class="btn" href="{% url 'order_detail' order.id %}">Track this order</a> <a class="btn btn-outline" href="{% url 'product_list' %}">Continue shopping</a></section></main>
+{% endblock %}

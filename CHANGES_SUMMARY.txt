@@ -1,0 +1,12 @@
+DESHIO FOODS - CUSTOMER + MULTI-ADMIN MARKETPLACE
+
+- Reworked the storefront navigation and premium customer shopping experience.
+- Added three supplied-project promotional images, cropped to the same 1800 x 650 dimensions for a stable automatic homepage slider.
+- Customer-only public login and registration; removed seller/shopkeeper links and routes from the active website.
+- Added private administrator login and invitation-code protected additional administrator registration.
+- Added administrator workspace for products, images, stock, pricing, customers, orders, notifications and administrator listing.
+- Admin product creation no longer requires a seller account.
+- Added database-backed internal notifications for all active administrators on each new order.
+- Preserved existing customer, product, order, payment and application migrations; added one notifications migration.
+- Legacy vendor database tables and nullable legacy ownership fields, if present, are left untouched; no seller routes or seller app are active.
+- Excluded .env, local virtual environment, caches and credentials from the delivery ZIP.

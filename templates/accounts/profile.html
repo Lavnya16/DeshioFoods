@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block title %}My Account | Deshio Foods{% endblock %}
+{% block content %}
+<main class="container page"><span class="eyebrow">Your account</span><h1 class="page-title" style="margin:8px 0 22px">My Profile</h1>
+<div class="form-grid">
+ <section class="panel"><h2 style="font:700 23px 'Playfair Display';color:var(--forest);margin-top:0">Personal details</h2><form method="post">{% csrf_token %}{% for field in form %}<div class="field" style="margin:13px 0"><label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{{ field.errors }}</div>{% endfor %}<button class="btn">Save changes</button></form></section>
+ <section class="panel"><h2 style="font:700 23px 'Playfair Display';color:var(--forest);margin-top:0">Your Deshio account</h2><p><strong>Username:</strong> {{ request.user.username }}</p><p><strong>Member since:</strong> {{ request.user.date_joined|date:"d M Y" }}</p><a class="btn" href="{% url 'order_history' %}">View my orders →</a><a class="btn btn-outline" style="margin-top:10px" href="{% url 'cart_detail' %}">Open cart</a></section>
+</div>
+</main>
+{% endblock %}

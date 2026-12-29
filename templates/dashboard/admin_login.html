@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Administrator sign in | Deshio Foods{% endblock %}
+{% block content %}
+<main class="container auth-wrap">
+ <section class="auth-card">
+  <span class="tag">PRIVATE ADMIN ACCESS</span>
+  <h1>Welcome back</h1>
+  <p class="muted">Sign in to manage Deshio Foods operations.</p>
+  <form method="post">{% csrf_token %}{{ form.non_field_errors }}
+   {% for field in form %}<div class="field" style="margin:14px 0"><label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{{ field.errors }}</div>{% endfor %}
+   <button class="btn" style="width:100%">Enter control room</button>
+  </form>
+  <p class="muted" style="margin-top:18px">Authorized team member? <a href="{% url 'admin_register' %}" style="font-weight:800;color:var(--forest)">Create admin account</a></p>
+ </section>
+</main>
+{% endblock %}

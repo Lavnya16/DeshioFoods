@@ -1,0 +1,236 @@
+
+{% extends "base.html" %}
+{% block title %}{{ page_title }} | Deshio Foods{% endblock %}
+
+{% block content %}
+<main class="page">
+
+    <div class="section-head">
+        <div>
+            <span class="eyebrow">Catalogue management</span>
+            <h1 class="page-title">{{ page_title }}</h1>
+            <p class="muted">
+                Manage product details, pack sizes, pricing and inventory.
+            </p>
+        </div>
+        <a class="btn btn-outline" href="{% url 'manage_products' %}">
+            ← Back to products
+        </a>
+    </div>
+
+    <section class="panel">
+
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            {{ form.non_field_errors }}
+
+            <h2>Product Information</h2>
+
+            <div class="form-grid">
+                {% for field in form %}
+                    <div class="field {% if field.name == 'description' %}full{% endif %}">
+                        <label for="{{ field.id_for_label }}">
+                            {{ field.label }}
+                        </label>
+
+                        {{ field }}
+                        {{ field.errors }}
+
+                        {% if field.help_text %}
+                            <small class="muted">{{ field.help_text }}</small>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+            </div>
+
+            {% if product and product.image %}
+                <p class="muted" style="margin-top:15px">
+                    Current image:
+                </p>
+                <img src="{{ product.image.url }}"
+                     alt="{{ product.name }}"
+                     style="width:160px;height:130px;object-fit:contain;border-radius:12px;background:#f5efdf">
+            {% endif %}
+
+            <hr style="margin:28px 0;border:0;border-top:1px solid #e8e0d2">
+
+            <div class="section-head">
+                <div>
+                    <span class="eyebrow">Inventory management</span>
+                    <h2>Pack Sizes & Pricing</h2>
+                    <p class="muted">
+                        Add different sizes with independent price and stock.
+                    </p>
+                </div>
+
+                <button type="button"
+                        class="btn btn-outline"
+                        id="add-variant">
+                    + Add Pack Size
+                </button>
+            </div>
+
+            {{ formset.management_form }}
+            {{ formset.non_form_errors }}
+
+            <div id="variant-container">
+
+                {% for variant_form in formset %}
+                    <div class="variant-card">
+
+                        <h3 class="variant-heading">
+                            Pack Size {{ forloop.counter }}
+                        </h3>
+
+                        {% for hidden in variant_form.hidden_fields %}
+                            {{ hidden }}
+                        {% endfor %}
+
+                        <div class="form-grid">
+
+                            {% for field in variant_form.visible_fields %}
+                                <div class="field">
+                                    {% if field.name != "DELETE" %}
+                                        <label for="{{ field.id_for_label }}">
+                                            {{ field.label }}
+                                        </label>
+                                    {% endif %}
+
+                                    {% if field.name == "DELETE" %}
+                                        <label style="display:flex;align-items:center;gap:8px">
+                                            {{ field }}
+                                            Delete this pack size
+                                        </label>
+                                    {% else %}
+                                        {{ field }}
+                                    {% endif %}
+
+                                    {{ field.errors }}
+                                </div>
+                            {% endfor %}
+
+                        </div>
+                    </div>
+                {% endfor %}
+
+            </div>
+
+            <template id="empty-variant-template">
+                <div class="variant-card">
+
+                    <h3 class="variant-heading">
+                        New Pack Size
+                    </h3>
+
+                    {% for hidden in formset.empty_form.hidden_fields %}
+                        {{ hidden }}
+                    {% endfor %}
+
+                    <div class="form-grid">
+
+                        {% for field in formset.empty_form.visible_fields %}
+                            <div class="field">
+                                {% if field.name != "DELETE" %}
+                                    <label for="{{ field.id_for_label }}">
+                                        {{ field.label }}
+                                    </label>
+                                {% endif %}
+
+                                {% if field.name == "DELETE" %}
+                                    <label style="display:flex;align-items:center;gap:8px">
+                                        {{ field }}
+                                        Delete this pack size
+                                    </label>
+                                {% else %}
+                                    {{ field }}
+                                {% endif %}
+                            </div>
+                        {% endfor %}
+
+                    </div>
+                </div>
+            </template>
+
+            <p class="muted" style="margin-top:12px">
+                Example: 200 g, 500 g, 1 kg, 5 kg.
+                Enter weight in grams: 200, 500, 1000, 5000.
+            </p>
+
+            <button type="submit"
+                    class="btn"
+                    style="margin-top:24px">
+                Save Product & Pack Sizes
+            </button>
+
+        </form>
+    </section>
+</main>
+
+<style>
+.variant-card {
+    background: #fffdf8;
+    border: 1px solid #e8dfcf;
+    border-radius: 14px;
+    padding: 20px;
+    margin-top: 16px;
+}
+
+.variant-heading {
+    font-size: 18px;
+    margin: 0 0 16px;
+    color: #604321;
+}
+
+.variant-card .form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.variant-card input,
+.variant-card select {
+    max-width: 100%;
+}
+
+@media(max-width:650px) {
+    .variant-card .form-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+
+<script>
+(function () {
+    const addButton = document.getElementById("add-variant");
+    const container = document.getElementById("variant-container");
+    const template = document.getElementById("empty-variant-template");
+
+    const totalForms = document.getElementById(
+        "id_variants-TOTAL_FORMS"
+    );
+
+    addButton.addEventListener("click", function () {
+
+        const index = parseInt(totalForms.value, 10);
+
+        const html = template.innerHTML.replace(
+            /__prefix__/g,
+            index
+        );
+
+        const wrapper = document.createElement("div");
+        wrapper.innerHTML = html.trim();
+
+        const card = wrapper.firstElementChild;
+        card.querySelector(".variant-heading").textContent =
+            "Pack Size " + (index + 1);
+
+        container.appendChild(card);
+
+        totalForms.value = index + 1;
+    });
+})();
+</script>
+
+{% endblock %}

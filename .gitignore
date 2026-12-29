@@ -1,0 +1,13 @@
+.env
+venv/
+__pycache__/
+*.py[cod]
+db.sqlite3
+media/
+staticfiles/
+.idea/
+.vscode/
+
+# Database backups - keep private
+*.sql
+deshio_data_backup.json

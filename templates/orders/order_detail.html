@@ -1,0 +1,20 @@
+{% extends "base.html" %}{% block title %}Track Order #{{ order.id }} | Deshio Foods{% endblock %}
+{% block content %}
+<main class="container page">
+ <span class="eyebrow">Your Deshio delivery</span><h1 class="page-title">Track Order #{{ order.id }}</h1>
+ <div class="panel" style="margin-top:22px">
+  <div class="section-head"><div><h2 style="font:700 23px 'Playfair Display';color:var(--forest);margin:0">Order status</h2><p class="muted">Placed {{ order.created_at|date:"d M Y, h:i A" }}</p></div><span class="status">{{ order.get_status_display }}</span></div>
+  <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:24px 0">
+   {% for value,label in order_status_steps %}
+    <div style="height:6px;border-radius:9px;background:{% if order.status == value %}#e6b83e{% else %}#e6eee7{% endif %}"></div>
+   {% endfor %}
+  </div>
+  <h3>Delivery address</h3><p>{{ order.full_name }} · {{ order.phone }}</p><p class="muted">{{ order.address }}, {{ order.city }}, {{ order.state }} - {{ order.pincode }}</p>
+  <h3>Items ordered</h3>
+  {% for item in order.items.all %}<div style="display:flex;justify-content:space-between;gap:15px;padding:12px 0;border-bottom:1px solid var(--line)"><span>{{ item.product_name }} × {{ item.quantity }}</span><strong>₹{{ item.line_total }}</strong></div>{% endfor %}
+  <div style="display:flex;justify-content:space-between;margin-top:18px;font-size:19px"><strong>Total</strong><strong style="color:var(--forest)">₹{{ order.total_amount }}</strong></div>
+  <p class="muted">Payment: {{ order.get_payment_method_display }} · {{ order.payment_status|title }}</p>
+ </div>
+ <a class="btn btn-outline" style="margin-top:18px" href="{% url 'order_history' %}">← My orders</a>
+</main>
+{% endblock %}

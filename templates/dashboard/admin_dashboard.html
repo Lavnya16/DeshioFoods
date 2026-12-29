@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Business overview | Deshio Foods{% endblock %}
+{% block content %}
+<main class="page">
+ <div class="section-head"><div><span class="eyebrow">Private administrator workspace</span><h1 class="page-title">Business overview</h1><p class="muted">Your store at a glance.</p></div><a class="btn" href="{% url 'admin_product_add' %}">＋ Add product</a></div>
+ <div class="stats">
+  <div class="stat"><span class="muted">Customers</span><strong>{{ customer_count }}</strong><small class="muted">Registered buyers</small></div>
+  <div class="stat"><span class="muted">Administrators</span><strong>{{ admin_count }}</strong><small class="muted">Active admin accounts</small></div>
+  <div class="stat"><span class="muted">Products</span><strong>{{ product_count }}</strong><small class="muted">{{ active_product_count }} currently active</small></div>
+  <div class="stat"><span class="muted">Orders</span><strong>{{ order_count }}</strong><small class="muted">All customer orders</small></div>
+ </div>
+ <div class="panel" style="margin-top:20px">
+  <div class="section-head"><div><h2 style="font:700 23px 'Playfair Display';color:var(--forest);margin:0">Store management</h2><p class="muted">Manage your products, inventory, orders and customers.</p></div></div>
+  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr))">
+   <a class="feature" href="{% url 'manage_products' %}"><b>Products & inventory</b><span class="muted">Photos, prices, stock and availability.</span></a>
+   <a class="feature" href="{% url 'manage_categories' %}"><b>Categories</b><span class="muted">Create and update product flavours.</span></a>
+   <a class="feature" href="{% url 'manage_orders' %}"><b>Orders & payments</b><span class="muted">Review orders and update delivery status.</span></a>
+   <a class="feature" href="{% url 'manage_customers' %}"><b>Customers</b><span class="muted">View registered customer accounts.</span></a>
+   <a class="feature" href="{% url 'manage_admins' %}"><b>Administrators</b><span class="muted">View authorized admin accounts.</span></a>
+   <a class="feature" href="{% url 'admin_notifications' %}"><b>Notifications ({{ unread_notifications }})</b><span class="muted">See new orders and store activity.</span></a>
+  </div>
+ </div>
+ <div class="panel" style="margin-top:20px">
+  <h2 style="font:700 23px 'Playfair Display';color:var(--forest);margin-top:0">Recent orders</h2>
+  <div class="table-wrap"><table class="data-table"><thead><tr><th>Order</th><th>Customer</th><th>Date</th><th>Status</th><th>Payment</th><th>Total</th></tr></thead><tbody>
+  {% for order in recent_activity %}<tr><td>#{{ order.id }}</td><td>{{ order.full_name }}</td><td>{{ order.created_at|date:"d M Y" }}</td><td>{{ order.get_status_display }}</td><td>{{ order.payment_status|title }}</td><td>₹{{ order.total_amount }}</td></tr>{% empty %}<tr><td colspan="6">No orders received yet.</td></tr>{% endfor %}
+  </tbody></table></div>
+ </div>
+</main>
+{% endblock %}

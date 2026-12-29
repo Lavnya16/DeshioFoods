@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Create administrator | Deshio Foods{% endblock %}
+{% block content %}
+<main class="container auth-wrap">
+ <section class="auth-card">
+  <span class="tag">PRIVATE ADMIN INVITATION</span>
+  <h1>Create administrator account</h1>
+  <p class="muted">This page is for authorized Deshio team members only. An invitation code is required.</p>
+  <form method="post">{% csrf_token %}{{ form.non_field_errors }}
+   {% for field in form %}<div class="field" style="margin:13px 0"><label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% if field.help_text %}<small class="muted">{{ field.help_text }}</small>{% endif %}{{ field.errors }}</div>{% endfor %}
+   <button class="btn" style="width:100%">Create admin account</button>
+  </form>
+  <p class="muted" style="margin-top:18px">Already an administrator? <a href="{% url 'admin_login' %}" style="font-weight:800;color:var(--forest)">Sign in</a></p>
+ </section>
+</main>
+{% endblock %}

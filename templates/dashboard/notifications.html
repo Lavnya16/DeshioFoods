@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Notifications | Deshio Foods{% endblock %}
+{% block content %}
+<main class="page">
+ <div class="section-head"><div><span class="eyebrow">Store activity</span><h1 class="page-title">Notifications</h1><p class="muted">New customer orders and important updates.</p></div></div>
+ <div class="panel">
+ {% for notification in notifications %}
+  <div style="padding:16px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:18px;align-items:center">
+   <div><strong>{{ notification.title }}</strong><p class="muted" style="margin:6px 0">{{ notification.message }}</p><small class="muted">{{ notification.created_at|date:"d M Y, h:i A" }} · {% if notification.is_read %}Read{% else %}Unread{% endif %}</small></div>
+   {% if not notification.is_read %}<form method="post" action="{% url 'mark_notification_read' notification.id %}">{% csrf_token %}<button class="btn btn-small" type="submit">Mark read</button></form>{% endif %}
+  </div>
+ {% empty %}<div class="empty"><h3>No notifications yet</h3><p class="muted">New customer orders will appear here.</p></div>{% endfor %}
+ </div>
+</main>
+{% endblock %}

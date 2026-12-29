@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% block title %}Customer Login | Deshio Foods{% endblock %}
+{% block content %}
+<style>
+.customer-auth{width:min(1050px,94%);margin:45px auto;display:grid;grid-template-columns:1fr 1fr;background:white;border:1px solid #e9e2d4;border-radius:24px;overflow:hidden;box-shadow:0 20px 55px #123b2b14}.customer-auth-art{background:linear-gradient(145deg,#123b2b,#286244);color:white;padding:48px;display:flex;flex-direction:column;justify-content:center;min-height:490px}.customer-auth-art h2{font:700 40px 'Playfair Display',serif;margin:14px 0}.customer-auth-art p{line-height:1.8;color:#e2eee4}.customer-auth-form{padding:45px}.customer-auth-form h1{font:700 32px 'Playfair Display',serif;color:#123b2b;margin:8px 0}.customer-auth-form .field{margin:15px 0}.customer-auth-form .field input{width:100%;padding:13px;border:1px solid #ddd9ce;border-radius:10px}.customer-auth-form button{width:100%;margin-top:12px}
+@media(max-width:700px){.customer-auth{grid-template-columns:1fr;margin:25px auto}.customer-auth-art{min-height:220px;padding:28px}.customer-auth-art h2{font-size:30px}.customer-auth-form{padding:26px}}
+</style>
+<div class="customer-auth">
+ <div class="customer-auth-art"><span class="eyebrow" style="color:#f2c94c">WELCOME BACK</span><h2>Your favourite crunch is just a login away.</h2><p>Sign in to explore flavours, manage your cart and keep track of every Deshio order.</p><div style="font-size:42px;margin-top:18px">🍌</div></div>
+ <div class="customer-auth-form"><span class="eyebrow">CUSTOMER ACCOUNT</span><h1>Login to Deshio</h1><p class="muted">Enter your account details to continue.</p>
+ <form method="post">{% csrf_token %}{{ form.non_field_errors }}
+ {% for field in form %}<div class="field"><label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{{ field.errors }}</div>{% endfor %}
+ <button class="btn" type="submit">Login securely →</button></form>
+ <p class="muted" style="margin-top:20px;font-size:13px">New to Deshio? <a href="{% url 'register' %}" style="color:var(--forest);font-weight:800">Create your account</a></p>
+ </div>
+</div>
+{% endblock %}

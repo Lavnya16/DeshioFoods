@@ -1,0 +1,128 @@
+
+{% extends "base.html" %}
+{% block title %}Notifications | Deshio Foods{% endblock %}
+
+{% block content %}
+<main class="container page">
+
+    <div class="section-head">
+        <div>
+            <span class="eyebrow">Stay updated</span>
+            <h1 class="page-title">Notifications 🔔</h1>
+            <p class="muted">
+                You have {{ unread_count }} unread notifications.
+            </p>
+        </div>
+
+        {% if unread_count > 0 %}
+        <form method="post" action="{% url 'mark_all_notifications_read' %}">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-outline">
+                Mark all as read
+            </button>
+        </form>
+        {% endif %}
+    </div>
+
+    <section class="panel">
+
+        {% for notification in notifications %}
+
+        <div class="notification-card{% if not notification.is_read %} unread{% endif %}">
+
+            <div class="notification-content">
+
+                <div>
+                    <strong class="notification-title">
+                        {{ notification.title }}
+                    </strong>
+
+                    {% if not notification.is_read %}
+                    <span class="status new-status">New</span>
+                    {% endif %}
+                </div>
+
+                <p>{{ notification.message }}</p>
+
+                <small class="muted">
+                    {{ notification.created_at|date:"d M Y, h:i A" }}
+                </small>
+
+            </div>
+
+            {% if not notification.is_read %}
+            <form method="post"
+                  action="{% url 'mark_notification_read' notification.id %}">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-small">
+                    View
+                </button>
+            </form>
+
+            {% elif notification.target_url %}
+            <a href="{{ notification.target_url }}"
+               class="btn btn-small btn-outline">
+                View
+            </a>
+            {% endif %}
+
+        </div>
+
+        {% empty %}
+
+        <div class="empty">
+            <div style="font-size:42px">🔔</div>
+            <h2>No notifications yet</h2>
+            <p class="muted">
+                New orders and stock alerts will appear here.
+            </p>
+        </div>
+
+        {% endfor %}
+
+    </section>
+
+</main>
+
+<style>
+.notification-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 18px;
+    border-bottom: 1px solid var(--line);
+    border-radius: 10px;
+    margin-bottom: 8px;
+}
+
+.notification-card.unread {
+    background: #fffaf0;
+}
+
+.notification-content {
+    flex: 1;
+}
+
+.notification-content p {
+    margin: 8px 0;
+}
+
+.notification-title {
+    color: var(--forest);
+}
+
+.new-status {
+    background: #fff1d6;
+    color: #956315;
+}
+
+@media(max-width:600px) {
+    .notification-card {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+</style>
+
+{% endblock %}
